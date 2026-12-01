@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RegentClean — Universal Media & Audio Extractor</title>
+  <title>RegentClean — Universal Media & Audio Studio</title>
   <style>
     :root {
-      --bg-dark: #060913;
-      --card-bg: rgba(15, 23, 42, 0.72);
-      --border-glass: rgba(255, 255, 255, 0.1);
-      --accent-cyan: #00f2fe;
-      --accent-blue: #4facfe;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg-main: #070913;
+      --bg-card: #101526;
+      --bg-card-2: #0b0f1d;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent-pink: #e11d48;
+      --accent-rose: #be123c;
+      --accent-glow: rgba(225, 29, 72, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
     }
 
     * {
@@ -23,473 +25,817 @@
     }
 
     body {
-      background: radial-gradient(circle at top right, #0f172a, var(--bg-dark) 65%);
-      color: var(--text-main);
+      background-color: var(--bg-main);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text-primary);
       min-height: 100vh;
+      padding: 16px 14px 36px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 16px;
-      overflow-x: hidden;
+      gap: 14px;
     }
 
-    .orbital-glow {
-      position: fixed;
-      top: -120px;
+    /* Top Brand Banner */
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(180deg, #161029 0%, #0b0e1c 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 26px 16px 22px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      top: 50%;
       left: 50%;
-      transform: translateX(-50%);
-      width: 340px;
-      height: 340px;
-      background: radial-gradient(circle, rgba(0, 242, 254, 0.16) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
       pointer-events: none;
-      z-index: 0;
-      animation: pulseGlow 6s ease-in-out infinite alternate;
     }
 
-    @keyframes pulseGlow {
-      0% { transform: translateX(-50%) scale(0.95); opacity: 0.7; }
-      100% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fb7185;
+      box-shadow: 0 0 12px #fb7185;
+      top: 64%;
+      left: 61%;
+      pointer-events: none;
     }
 
-    .container {
-      width: 100%;
-      max-width: 480px;
+    .hero-pill {
+      position: relative;
       z-index: 1;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 22px;
-    }
-
-    .brand-title {
-      font-size: 1.35rem;
+      display: inline-block;
+      background: #060811;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-size: 1.05rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      background: linear-gradient(90deg, #ffffff, var(--accent-cyan), var(--accent-blue), #ffffff);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: sweepText 5s linear infinite;
+      letter-spacing: 3.5px;
+      color: #ffffff;
+      margin-bottom: 12px;
     }
 
-    @keyframes sweepText {
-      to { background-position: 200% center; }
+    .hero-sub {
+      position: relative;
+      z-index: 1;
+      font-size: 0.68rem;
+      letter-spacing: 2.4px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
     }
 
-    .back-link {
-      text-decoration: none;
-      color: var(--accent-cyan);
+    /* Creator Card */
+    .creator-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .creator-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .creator-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .creator-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .online-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    .creator-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #fda4af;
+      background: rgba(225, 29, 72, 0.16);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .creator-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    /* Main Switcher Tabs */
+    .main-tabs {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .main-tab-btn {
+      padding: 11px 10px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
       font-size: 0.85rem;
       font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: rgba(0, 242, 254, 0.08);
-      border: 1px solid rgba(0, 242, 254, 0.25);
-      transition: 0.2s;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .back-link:active {
-      transform: scale(0.96);
+    .main-tab-btn.active {
+      background: linear-gradient(90deg, var(--accent-pink), var(--accent-rose));
+      color: #ffffff;
+      box-shadow: 0 4px 16px var(--accent-glow);
     }
 
-    .glass-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-glass);
-      border-radius: 20px;
-      padding: 22px 18px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    /* Panel Card */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px 16px;
     }
 
-    .card-heading {
-      font-size: 1.15rem;
+    .panel-title {
+      font-size: 1rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+      color: #fff;
     }
 
-    .card-sub {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
+    .panel-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
       line-height: 1.4;
     }
 
-    .input-wrap {
-      position: relative;
-      margin-bottom: 14px;
-    }
-
-    input[type="url"] {
-      width: 100%;
-      padding: 14px 44px 14px 14px;
+    /* Input & Paste */
+    .link-row {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      border: 1px solid var(--border-glass);
-      background: rgba(2, 6, 23, 0.75);
-      color: #fff;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.25s;
+      padding: 6px 6px 6px 12px;
+      margin-bottom: 12px;
     }
 
-    input[type="url"]:focus {
-      border-color: var(--accent-cyan);
+    .link-row:focus-within {
+      border-color: rgba(225, 29, 72, 0.65);
     }
 
-    .paste-btn {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(255, 255, 255, 0.08);
+    .link-input {
+      flex: 1;
+      background: transparent;
       border: none;
-      color: var(--accent-cyan);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 6px 9px;
+      color: #fff;
+      font-size: 0.88rem;
+      outline: none;
+      min-width: 0;
+    }
+
+    .link-input::placeholder {
+      color: #475569;
+    }
+
+    .paste-chip {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
       border-radius: 8px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .mode-selector {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 16px;
+    /* Video vs Audio Selector inside Tab 2 */
+    .output-choice-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .mode-btn {
-      flex: 1;
-      padding: 12px 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border-glass);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-muted);
-      font-size: 0.88rem;
+    .choice-btn {
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
 
-    .mode-btn.active {
-      background: rgba(0, 242, 254, 0.14);
-      border-color: var(--accent-cyan);
+    .choice-btn.active {
+      border-color: var(--accent-pink);
+      background: rgba(225, 29, 72, 0.16);
       color: #ffffff;
-      box-shadow: 0 0 18px rgba(0, 242, 254, 0.2);
     }
 
-    .primary-btn {
+    /* Primary Gradient CTA */
+    .cta-btn {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border: none;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
-      color: #040812;
-      font-size: 0.98rem;
-      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent-pink), var(--accent-rose));
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s, opacity 0.2s;
+      box-shadow: 0 6px 20px var(--accent-glow);
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
-    .primary-btn:active {
+    .cta-btn:active {
       transform: scale(0.98);
     }
 
-    .primary-btn:disabled {
+    .cta-btn:disabled {
       opacity: 0.55;
       cursor: not-allowed;
     }
 
-    .status-msg {
-      margin-top: 14px;
-      font-size: 0.85rem;
+    /* Status Message */
+    .status-line {
+      margin-top: 12px;
+      font-size: 0.8rem;
       text-align: center;
-      color: var(--accent-cyan);
-      min-height: 20px;
+      color: #fda4af;
+      min-height: 18px;
     }
 
-    .status-msg.error {
+    .status-line.error {
       color: #f87171;
     }
 
-    .result-box {
-      margin-top: 18px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border-glass);
+    /* Result Output */
+    .output-box {
       display: none;
-      animation: fadeIn 0.35s ease;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .audio-meta-badge {
-      background: rgba(2, 6, 23, 0.65);
-      border: 1px solid rgba(0, 242, 254, 0.22);
-      padding: 12px 14px;
+    .audio-name-card {
+      background: var(--bg-card-2);
+      border: 1px solid rgba(225, 29, 72, 0.35);
       border-radius: 12px;
-      margin-bottom: 14px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
     }
 
-    .meta-label {
+    .audio-name-label {
       display: block;
-      font-size: 0.72rem;
-      color: var(--accent-cyan);
+      font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      margin-bottom: 4px;
+      color: #fda4af;
       font-weight: 700;
+      margin-bottom: 3px;
     }
 
-    .track-title {
-      font-size: 0.95rem;
-      color: #fff;
+    .audio-name-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
       word-break: break-word;
-      line-height: 1.35;
     }
 
     video {
       width: 100%;
-      max-height: 360px;
+      max-height: 340px;
       border-radius: 12px;
       background: #000;
-      margin-bottom: 14px;
-      border: 1px solid var(--border-glass);
+      margin-bottom: 12px;
+      border: 1px solid var(--border-subtle);
     }
 
     audio {
       width: 100%;
-      margin: 6px 0 14px 0;
-      border-radius: 10px;
+      margin: 4px 0 12px;
     }
 
-    .download-btn {
+    .save-link {
       display: block;
       width: 100%;
       text-align: center;
       text-decoration: none;
-      padding: 13px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #fff;
+      font-size: 0.85rem;
       font-weight: 700;
-      font-size: 0.92rem;
-      transition: 0.2s;
     }
 
-    .download-btn:hover {
-      background: rgba(0, 242, 254, 0.2);
-      border-color: var(--accent-cyan);
+    /* Recent Section */
+    .recent-wrap {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
     }
 
-    footer {
-      margin-top: 28px;
-      text-align: center;
+    .recent-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .recent-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .clear-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
       font-size: 0.78rem;
-      color: var(--text-muted);
-      z-index: 1;
+      cursor: pointer;
     }
 
-    footer span {
-      color: var(--accent-cyan);
+    .recent-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .recent-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .recent-handle {
+      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.6px;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .recent-caption {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .open-btn {
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
+  <div class="app-shell">
+    <!-- Banner -->
+    <section class="hero-banner">
+      <div class="hero-pill">REGENT_TECH</div>
+      <div class="hero-sub">REGENTCLEAN MEDIA &amp; AUDIO STUDIO</div>
+    </section>
 
-  <div class="orbital-glow"></div>
+    <!-- Creator Card -->
+    <section class="creator-card">
+      <div class="avatar-box">RC</div>
+      <div class="creator-info">
+        <div class="creator-top">
+          <span class="creator-name"><span class="online-dot"></span> Regent_clean</span>
+          <span class="creator-badge">Creator</span>
+        </div>
+        <p class="creator-desc">Download watermark-free TikTok videos or switch to Video to Audio for any video link.</p>
+      </div>
+    </section>
 
-  <div class="container">
-    <header>
-      <div class="brand-title">RegentClean</div>
-      <a href="index.html" class="back-link">← Main App</a>
-    </header>
+    <!-- Top Switcher -->
+    <nav class="main-tabs">
+      <button type="button" id="tabBtnCleanVideo" class="main-tab-btn active" onclick="switchMainTab('clean')">
+        Clean Video
+      </button>
+      <button type="button" id="tabBtnVideoToAudio" class="main-tab-btn" onclick="switchMainTab('universal')">
+        Video to Audio
+      </button>
+    </nav>
 
-    <main class="glass-card">
-      <h1 class="card-heading">Universal Media Extractor</h1>
-      <p class="card-sub">Paste any video link (TikTok, YouTube, Instagram, X, Facebook) to extract the clean video or audio track.</p>
+    <!-- TAB 1: CLEAN VIDEO (TikTok) -->
+    <section id="panelCleanVideo" class="panel-card">
+      <h2 class="panel-title">Watermark-Free Video</h2>
+      <p class="panel-sub">Paste a public TikTok link to preview, save HD MP4, or grab audio.</p>
 
-      <div class="input-wrap">
-        <input type="url" id="universalUrlInput" placeholder="https://..." autocomplete="off" />
-        <button type="button" class="paste-btn" onclick="pasteFromClipboard()">PASTE</button>
+      <div class="link-row">
+        <input type="url" id="tiktokUrlInput" class="link-input" placeholder="https://www.tiktok.com/@user/video/..." />
+        <button type="button" class="paste-chip" onclick="pasteInto('tiktokUrlInput')">Paste</button>
       </div>
 
-      <div class="mode-selector">
-        <button type="button" class="mode-btn active" data-mode="video" onclick="setMediaMode('video')">
-          🎬 Video (MP4)
-        </button>
-        <button type="button" class="mode-btn" data-mode="audio" onclick="setMediaMode('audio')">
-          🎵 Audio (MP3)
-        </button>
-      </div>
-
-      <button type="button" id="extractBtn" class="primary-btn" onclick="processUniversalLink()">
-        Extract Media
+      <button type="button" id="cleanVideoBtn" class="cta-btn" onclick="fetchTikTokCleanVideo()">
+        Get Clean Video
       </button>
 
-      <div id="statusMsg" class="status-msg"></div>
+      <div id="cleanStatus" class="status-line"></div>
 
-      <div id="resultBox" class="result-box">
-        <div class="audio-meta-badge">
-          <span class="meta-label">🎵 Audio / Sound Name</span>
-          <div id="audioTrackName" class="track-title">Original Sound</div>
+      <div id="cleanOutput" class="output-box">
+        <div class="audio-name-card">
+          <span class="audio-name-label">Audio / Sound Name</span>
+          <div id="cleanAudioName" class="audio-name-value">—</div>
+        </div>
+        <video id="cleanVideoPlayer" controls playsinline></video>
+        <a id="cleanDownloadLink" href="#" target="_blank" rel="noopener noreferrer" download class="save-link">
+          Download Clean MP4
+        </a>
+      </div>
+
+      <div class="recent-wrap">
+        <div class="recent-header">
+          <span class="recent-title">Recent</span>
+          <button type="button" class="clear-btn" onclick="clearRecent()">Clear</button>
+        </div>
+        <div id="recentList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ANY VIDEO LINK -> CHOOSE VIDEO OR AUDIO + SHOW AUDIO NAME -->
+    <section id="panelUniversal" class="panel-card" style="display: none;">
+      <h2 class="panel-title">Any Link — Video or Audio</h2>
+      <p class="panel-sub">Paste any video link (TikTok, YouTube, Instagram, X, Facebook), pick what you want to see, and view the audio name.</p>
+
+      <div class="link-row">
+        <input type="url" id="anyLinkInput" class="link-input" placeholder="Paste any video link here..." />
+        <button type="button" class="paste-chip" onclick="pasteInto('anyLinkInput')">Paste</button>
+      </div>
+
+      <!-- Choose whether to view Video or Audio -->
+      <div class="output-choice-group">
+        <button type="button" id="chooseVideoBtn" class="choice-btn active" onclick="setOutputType('video')">
+          Show Video
+        </button>
+        <button type="button" id="chooseAudioBtn" class="choice-btn" onclick="setOutputType('audio')">
+          Show Audio
+        </button>
+      </div>
+
+      <button type="button" id="universalExtractBtn" class="cta-btn" onclick="extractAnyLink()">
+        Load Selected Media
+      </button>
+
+      <div id="universalStatus" class="status-line"></div>
+
+      <div id="universalOutput" class="output-box">
+        <div class="audio-name-card">
+          <span class="audio-name-label">Audio Name</span>
+          <div id="universalAudioName" class="audio-name-value">—</div>
         </div>
 
-        <div id="videoPreviewWrap" style="display: none;">
-          <video id="videoPlayer" controls playsinline></video>
+        <div id="universalVideoBox">
+          <video id="universalVideoPlayer" controls playsinline></video>
         </div>
 
-        <div id="audioPreviewWrap" style="display: none;">
-          <audio id="audioPlayer" controls></audio>
+        <div id="universalAudioBox" style="display: none;">
+          <audio id="universalAudioPlayer" controls></audio>
         </div>
 
-        <a id="downloadBtn" href="#" target="_blank" rel="noopener noreferrer" download class="download-btn">
+        <a id="universalDownloadLink" href="#" target="_blank" rel="noopener noreferrer" download class="save-link">
           Download File
         </a>
       </div>
-    </main>
+    </section>
   </div>
 
-  <footer>
-    Powered by <span>REGENT_TECH</span>
-  </footer>
-
   <script>
-    let selectedMode = 'video';
+    let outputType = 'video'; // 'video' or 'audio'
+    let recentItems = JSON.parse(localStorage.getItem('regent_recent_links') || '[]');
 
-    function setMediaMode(mode) {
-      selectedMode = mode;
-      document.querySelectorAll('.mode-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.mode === mode);
-      });
+    function switchMainTab(tab) {
+      const isClean = tab === 'clean';
+      document.getElementById('tabBtnCleanVideo').classList.toggle('active', isClean);
+      document.getElementById('tabBtnVideoToAudio').classList.toggle('active', !isClean);
+      document.getElementById('panelCleanVideo').style.display = isClean ? 'block' : 'none';
+      document.getElementById('panelUniversal').style.display = isClean ? 'none' : 'block';
     }
 
-    async function pasteFromClipboard() {
-      try {
-        const text = await navigator.clipboard.readText();
-        if (text) {
-          document.getElementById('universalUrlInput').value = text.trim();
-        }
-      } catch (err) {
-        setStatus('Tap the input box and paste manually.', true);
+    function setOutputType(type) {
+      outputType = type;
+      document.getElementById('chooseVideoBtn').classList.toggle('active', type === 'video');
+      document.getElementById('chooseAudioBtn').classList.toggle('active', type === 'audio');
+
+      // If results are already visible, switch view immediately
+      const outBox = document.getElementById('universalOutput');
+      if (outBox.style.display === 'block') {
+        updateUniversalViewMode();
       }
     }
 
-    function setStatus(message, isError = false) {
-      const statusEl = document.getElementById('statusMsg');
-      statusEl.textContent = message;
-      statusEl.className = isError ? 'status-msg error' : 'status-msg';
+    let cachedUniversalData = null;
+
+    function updateUniversalViewMode() {
+      if (!cachedUniversalData) return;
+      const vidBox = document.getElementById('universalVideoBox');
+      const audBox = document.getElementById('universalAudioBox');
+      const vidPlayer = document.getElementById('universalVideoPlayer');
+      const audPlayer = document.getElementById('universalAudioPlayer');
+      const dlLink = document.getElementById('universalDownloadLink');
+
+      if (outputType === 'audio') {
+        vidPlayer.pause();
+        vidBox.style.display = 'none';
+        audBox.style.display = 'block';
+        audPlayer.src = cachedUniversalData.audioUrl || cachedUniversalData.videoUrl;
+        dlLink.href = cachedUniversalData.audioUrl || cachedUniversalData.videoUrl;
+        dlLink.setAttribute('download', cachedUniversalData.audioFileName);
+        dlLink.textContent = 'Download Audio';
+      } else {
+        audPlayer.pause();
+        audBox.style.display = 'none';
+        vidBox.style.display = 'block';
+        vidPlayer.src = cachedUniversalData.videoUrl || cachedUniversalData.audioUrl;
+        dlLink.href = cachedUniversalData.videoUrl || cachedUniversalData.audioUrl;
+        dlLink.setAttribute('download', cachedUniversalData.videoFileName);
+        dlLink.textContent = 'Download Video';
+      }
     }
 
-    async function processUniversalLink() {
-      const urlInput = document.getElementById('universalUrlInput').value.trim();
-      const extractBtn = document.getElementById('extractBtn');
-      const resultBox = document.getElementById('resultBox');
-      const trackNameEl = document.getElementById('audioTrackName');
-      const videoWrap = document.getElementById('videoPreviewWrap');
-      const audioWrap = document.getElementById('audioPreviewWrap');
-      const videoPlayer = document.getElementById('videoPlayer');
-      const audioPlayer = document.getElementById('audioPlayer');
-      const downloadBtn = document.getElementById('downloadBtn');
+    async function pasteInto(inputId) {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) document.getElementById(inputId).value = text.trim();
+      } catch {
+        // Clipboard permission handled manually by user
+      }
+    }
 
-      if (!urlInput || !urlInput.startsWith('http')) {
-        setStatus('Please paste a valid video URL starting with http:// or https://', true);
+    function setStatus(id, msg, isError = false) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = isError ? 'status-line error' : 'status-line';
+    }
+
+    function renderRecent() {
+      const listEl = document.getElementById('recentList');
+      if (!recentItems.length) {
+        listEl.innerHTML = '<div style="font-size:0.76rem;color:#64748b;">No recent items yet.</div>';
+        return;
+      }
+      listEl.innerHTML = recentItems.map((item, idx) => `
+        <div class="recent-item">
+          <div class="recent-text">
+            <div class="recent-handle">${escapeHtml(item.handle)}</div>
+            <div class="recent-caption">${escapeHtml(item.caption)}</div>
+          </div>
+          <button type="button" class="open-btn" onclick="openRecent(${idx})">Open</button>
+        </div>
+      `).join('');
+    }
+
+    function openRecent(idx) {
+      const item = recentItems[idx];
+      if (!item) return;
+      switchMainTab('clean');
+      document.getElementById('tiktokUrlInput').value = item.url;
+      fetchTikTokCleanVideo();
+    }
+
+    function clearRecent() {
+      recentItems = [];
+      localStorage.removeItem('regent_recent_links');
+      renderRecent();
+    }
+
+    function saveRecent(url, handle, caption) {
+      recentItems = [
+        { url, handle, caption },
+        ...recentItems.filter(x => x.url !== url)
+      ].slice(0, 6);
+      localStorage.setItem('regent_recent_links', JSON.stringify(recentItems));
+      renderRecent();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    async function resolveMediaFromUrl(url, mode) {
+      let videoUrl = '';
+      let audioUrl = '';
+      let audioName = 'Original Audio';
+
+      if (/tiktok\.com/i.test(url)) {
+        const res = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}`);
+        const json = await res.json();
+        if (json.code === 0 && json.data) {
+          const d = json.data;
+          videoUrl = d.play || '';
+          audioUrl = d.music || (d.music_info && d.music_info.play) || '';
+          audioName = (d.music_info && d.music_info.title)
+            ? `${d.music_info.title}${d.music_info.author ? ' — ' + d.music_info.author : ''}`
+            : (d.title || 'TikTok Sound');
+          const handle = d.author && d.author.unique_id ? `@${d.author.unique_id}` : '@tiktok_user';
+          const caption = d.title || audioName;
+          return { videoUrl, audioUrl, audioName, handle, caption };
+        }
+      }
+
+      const cobaltRes = await fetch('https://api.cobalt.tools/', {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          url,
+          downloadMode: mode === 'audio' ? 'audio' : 'auto',
+          audioFormat: 'mp3',
+          filenameStyle: 'pretty'
+        })
+      });
+
+      const cobaltData = await cobaltRes.json();
+      if (cobaltData.status === 'error' || !cobaltData.url) {
+        throw new Error(cobaltData.error?.code || 'Unable to fetch media from this link.');
+      }
+
+      const cleanTitle = (cobaltData.filename || 'Extracted Audio')
+        .replace(/\.(mp4|mp3|webm|m4a|ogg)$/i, '')
+        .replace(/_/g, ' ');
+
+      if (mode === 'audio') {
+        audioUrl = cobaltData.url;
+      } else {
+        videoUrl = cobaltData.url;
+      }
+
+      return {
+        videoUrl,
+        audioUrl,
+        audioName: cleanTitle,
+        handle: new URL(url).hostname.replace(/^www\./, ''),
+        caption: cleanTitle
+      };
+    }
+
+    async function fetchTikTokCleanVideo() {
+      const url = document.getElementById('tiktokUrlInput').value.trim();
+      const btn = document.getElementById('cleanVideoBtn');
+      const outBox = document.getElementById('cleanOutput');
+      const vid = document.getElementById('cleanVideoPlayer');
+      const audNameEl = document.getElementById('cleanAudioName');
+      const dl = document.getElementById('cleanDownloadLink');
+
+      if (!url.startsWith('http')) {
+        setStatus('cleanStatus', 'Paste a valid video URL first.', true);
         return;
       }
 
-      extractBtn.disabled = true;
-      extractBtn.textContent = 'Extracting...';
-      setStatus('Fetching media stream and audio metadata...');
-      resultBox.style.display = 'none';
-      videoPlayer.pause();
-      audioPlayer.pause();
+      btn.disabled = true;
+      btn.textContent = 'Loading...';
+      setStatus('cleanStatus', 'Fetching clean video & audio info...');
+      outBox.style.display = 'none';
 
       try {
-        let mediaUrl = '';
-        let audioTitle = 'Extracted Audio';
-        let fileName = selectedMode === 'audio' ? 'regent_audio.mp3' : 'regent_video.mp4';
+        const info = await resolveMediaFromUrl(url, 'video');
+        const playable = info.videoUrl || info.audioUrl;
+        if (!playable) throw new Error('No video stream found.');
 
-        if (/tiktok\.com/i.test(urlInput)) {
-          const tikRes = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(urlInput)}`);
-          const tikData = await tikRes.json();
-
-          if (tikData.code === 0 && tikData.data) {
-            const info = tikData.data;
-            audioTitle = (info.music_info && info.music_info.title)
-              ? `${info.music_info.title}${info.music_info.author ? ' — ' + info.music_info.author : ''}`
-              : (info.title || 'TikTok Original Sound');
-
-            if (selectedMode === 'audio') {
-              mediaUrl = info.music || (info.music_info && info.music_info.play);
-              fileName = `${audioTitle.replace(/[^a-z0-9]/gi, '_').slice(0, 40)}.mp3`;
-            } else {
-              mediaUrl = info.play;
-              fileName = `${(info.title || 'tiktok_video').replace(/[^a-z0-9]/gi, '_').slice(0, 40)}.mp4`;
-            }
-          }
-        }
-
-        if (!mediaUrl) {
-          const cobaltRes = await fetch('https://api.cobalt.tools/', {
-            method: 'POST',
-            headers: {
-              'Accept': 'application/json',
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              url: urlInput,
-              downloadMode: selectedMode === 'audio' ? 'audio' : 'auto',
-              audioFormat: 'mp3',
-              filenameStyle: 'pretty'
-            })
-          });
-
-          const cobaltData = await cobaltRes.json();
-
-          if (cobaltData.status === 'error' || !cobaltData.url) {
-            throw new Error(cobaltData.error?.code || 'Platform blocked or link unsupported.');
-          }
-
-          mediaUrl = cobaltData.url;
-          fileName = cobaltData.filename || fileName;
-          audioTitle = fileName.replace(/\.(mp4|mp3|webm|m4a)$/i, '').replace(/_/g, ' ');
-        }
-
-        trackNameEl.textContent = audioTitle;
-        downloadBtn.href = mediaUrl;
-        downloadBtn.setAttribute('download', fileName);
-
-        if (selectedMode === 'audio') {
-          videoWrap.style.display = 'none';
-          audioWrap.style.display = 'block';
-          audioPlayer.src = mediaUrl;
-          downloadBtn.textContent = '⬇ Download Audio (MP3)';
-        } else {
-          audioWrap.style.display = 'none';
-          videoWrap.style.display = 'block';
-          videoPlayer.src = mediaUrl;
-          downloadBtn.textContent = '⬇ Download Video (MP4)';
-        }
-
-        setStatus('');
-        resultBox.style.display = 'block';
-
+        audNameEl.textContent = info.audioName;
+        vid.src = playable;
+        dl.href = playable;
+        dl.setAttribute('download', 'regent_clean_video.mp4');
+        outBox.style.display = 'block';
+        setStatus('cleanStatus', '');
+        saveRecent(url, info.handle, info.caption);
       } catch (err) {
-        setStatus('Failed: ' + err.message, true);
+        setStatus('cleanStatus', err.message, true);
       } finally {
-        extractBtn.disabled = false;
-        extractBtn.textContent = 'Extract Media';
+        btn.disabled = false;
+        btn.textContent = 'Get Clean Video';
       }
     }
+
+    async function extractAnyLink() {
+      const url = document.getElementById('anyLinkInput').value.trim();
+      const btn = document.getElementById('universalExtractBtn');
+      const outBox = document.getElementById('universalOutput');
+      const audNameEl = document.getElementById('universalAudioName');
+
+      if (!url.startsWith('http')) {
+        setStatus('universalStatus', 'Paste a valid link starting with http:// or https://', true);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Loading...';
+      setStatus('universalStatus', `Extracting ${outputType} and audio name...`);
+      outBox.style.display = 'none';
+
+      try {
+        const info = await resolveMediaFromUrl(url, outputType);
+        if (!info.videoUrl && !info.audioUrl) {
+          throw new Error('Could not load media for this link.');
+        }
+
+        const safeName = info.audioName.replace(/[^a-z0-9]/gi, '_').slice(0, 40) || 'regent_media';
+        cachedUniversalData = {
+          videoUrl: info.videoUrl,
+          audioUrl: info.audioUrl,
+          videoFileName: `${safeName}.mp4`,
+          audioFileName: `${safeName}.mp3`
+        };
+
+        audNameEl.textContent = info.audioName;
+        updateUniversalViewMode();
+        outBox.style.display = 'block';
+        setStatus('universalStatus', '');
+      } catch (err) {
+        setStatus('universalStatus', err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Load Selected Media';
+      }
+    }
+
+    renderRecent();
   </script>
 </body>
-  </html>
-  
+</html>
