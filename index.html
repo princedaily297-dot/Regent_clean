@@ -3,833 +3,237 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>REGENT_TECH • RegentClean Studio</title>
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#05070f" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="RegentClean" />
-  <link rel="apple-touch-icon" href="https://i.ibb.co/6R5gDdNP/file-00000000583881f4850db020c90ef767.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
-    rel="stylesheet"
-  />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
+  <title>REGENT_TECH — Regent_clean</title>
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="manifest" href="/manifest.json" />
   <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: rgba(20, 27, 45, 0.78);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f6fc;
+      --muted: #9aa7bd;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background-color: #05070f;
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(244, 63, 94, 0.18), transparent 42%),
-        radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.18), transparent 45%),
-        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.09), transparent 50%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    .glass-panel {
-      background: linear-gradient(165deg, rgba(15, 23, 42, 0.86), rgba(9, 13, 26, 0.92));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.65);
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 80% 75%, rgba(129, 140, 248, 0.16), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 18px;
+      overflow-x: hidden;
     }
 
-    .is-hidden {
-      display: none !important;
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
     }
 
-    /* Live Orbital Hero Animations */
-    @keyframes orbitSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    @keyframes orbitSpinReverse {
-      0% { transform: rotate(360deg); }
-      100% { transform: rotate(0deg); }
-    }
-    @keyframes floatPulse {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3px); }
-    }
-    .orbit-ring-1 {
-      animation: orbitSpin 9s linear infinite;
-    }
-    .orbit-ring-2 {
-      animation: orbitSpinReverse 13s linear infinite;
-    }
-    .orbit-float {
-      animation: floatPulse 3.5s ease-in-out infinite;
+    .orbit-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 12px auto 22px;
+      display: grid;
+      place-items: center;
     }
 
-    /* Link Loading Orbital Animation */
-    @keyframes linkOrbitA {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      border-top-color: var(--accent);
+      border-right-color: var(--accent-2);
+      animation: spin 6s linear infinite;
     }
-    @keyframes linkOrbitB {
-      0% { transform: rotate(360deg); }
-      100% { transform: rotate(0deg); }
-    }
-    .link-orbit-outer {
+
+    .orbit-core {
       width: 44px;
       height: 44px;
-      border-radius: 9999px;
-      border: 2px dashed rgba(251, 113, 133, 0.75);
-      animation: linkOrbitA 1.1s linear infinite;
-    }
-    .link-orbit-inner {
-      position: absolute;
-      width: 28px;
-      height: 28px;
-      border-radius: 9999px;
-      border: 2px solid rgba(129, 140, 248, 0.85);
-      border-top-color: #34d399;
-      animation: linkOrbitB 0.75s linear infinite;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
     }
 
-    @keyframes rcEq {
-      0%, 100% { transform: scaleY(0.3); }
-      50% { transform: scaleY(1); }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
-    .rc-eq-bar {
-      width: 4px;
-      height: 20px;
-      border-radius: 9999px;
-      transform-origin: bottom;
-      animation: rcEq 0.7s ease-in-out infinite;
+
+    .sweep-title {
+      text-align: center;
+      font-size: clamp(1.9rem, 6vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #ffffff 0%, var(--accent) 45%, var(--accent-2) 75%, #ffffff 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: sweep 5s ease-in-out infinite;
+      margin-bottom: 10px;
     }
-    .rc-eq-bar:nth-child(2) { animation-delay: 0.12s; }
-    .rc-eq-bar:nth-child(3) { animation-delay: 0.24s; }
-    .rc-eq-bar:nth-child(4) { animation-delay: 0.36s; }
-    .rc-eq-bar:nth-child(5) { animation-delay: 0.48s; }
+
+    @keyframes sweep {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07101d;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+
+    .file-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .file-list code {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      max-width: 680px;
+      width: 100%;
+      margin: 24px auto 0;
+    }
   </style>
 </head>
-<body class="text-slate-100 min-h-screen flex flex-col items-center justify-between px-4 py-5 selection:bg-rose-500 selection:text-white">
-
-  <!-- TOP LIVE ORBITAL REGENT_TECH HERO SIGN -->
-  <header class="w-full max-w-md pt-1 pb-2">
-    <div class="glass-panel rounded-3xl p-4 relative overflow-hidden flex flex-col items-center justify-center text-center">
-      <div class="absolute inset-0 bg-gradient-to-r from-rose-600/10 via-indigo-600/10 to-emerald-500/10 pointer-events-none"></div>
-
-      <div class="relative w-full h-24 flex items-center justify-center">
-        <div class="orbit-ring-1 absolute w-56 h-20 rounded-[100%] border border-rose-500/40 shadow-[0_0_20px_rgba(244,63,94,0.2)]">
-          <span class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-rose-400 shadow-[0_0_12px_#fb7185]"></span>
-        </div>
-
-        <div class="orbit-ring-2 absolute w-48 h-16 rounded-[100%] border border-indigo-400/45 shadow-[0_0_20px_rgba(99,102,241,0.2)]">
-          <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-indigo-400 shadow-[0_0_12px_#818cf8]"></span>
-        </div>
-
-        <div class="orbit-float relative z-10 px-4 py-1.5 rounded-2xl bg-slate-950/80 border border-white/10 backdrop-blur-md shadow-xl">
-          <h1 class="font-display font-bold text-2xl sm:text-3xl tracking-[0.14em] bg-gradient-to-r from-white via-rose-200 to-indigo-200 bg-clip-text text-transparent">
-            REGENT_TECH
-          </h1>
-        </div>
-      </div>
-
-      <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-slate-400 mt-1">
-        RegentClean Media &amp; Audio Studio
-      </p>
-    </div>
-  </header>
-
-  <!-- Main Workspace -->
-  <main class="w-full max-w-md my-auto py-3 space-y-3.5">
-
-    <!-- Creator & Portrait Card -->
-    <section class="glass-panel rounded-3xl p-3.5 flex items-center gap-3.5">
-      <div class="w-16 h-16 rounded-2xl overflow-hidden border border-rose-400/50 bg-slate-950 shrink-0 shadow-md shadow-rose-500/15">
-        <img
-          src="https://i.ibb.co/6R5gDdNP/file-00000000583881f4850db020c90ef767.png"
-          alt="Regent_clean portrait"
-          class="w-full h-full object-cover object-top"
-        />
-      </div>
-      <div class="min-w-0 flex-1">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-            <span class="font-display font-bold text-sm text-white truncate">Regent_clean</span>
-          </div>
-          <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/25 shrink-0">
-            Creator
-          </span>
-        </div>
-        <p class="text-xs text-slate-300 mt-1 leading-snug">
-          Download watermark-free TikTok videos or switch to Video to Audio to upload a video.
-        </p>
-      </div>
-    </section>
-
-    <!-- Mode Switcher Tabs -->
-    <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl glass-panel" role="tablist">
-      <button
-        type="button"
-        id="tab-tiktok"
-        data-mode="tiktok"
-        class="py-2.5 px-3 rounded-xl text-xs font-display font-semibold flex items-center justify-center gap-1.5 bg-rose-600 text-white shadow-md shadow-rose-600/25 transition cursor-pointer">
-        Clean Video
-      </button>
-      <button
-        type="button"
-        id="tab-audio"
-        data-mode="audio"
-        class="py-2.5 px-3 rounded-xl text-xs font-display font-semibold flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800/60 transition cursor-pointer">
-        Video to Audio
-      </button>
+<body>
+  <div class="container">
+    <div class="orbit-wrap" aria-hidden="true">
+      <div class="orbit-ring"></div>
+      <div class="orbit-core"></div>
     </div>
 
-    <!-- VIEW 1: Clean Video Link Resolver -->
-    <section id="panel-tiktok" class="glass-panel rounded-3xl p-5 space-y-4">
-      <div>
-        <h2 class="font-display text-lg font-bold tracking-tight text-white">Watermark-Free Video</h2>
-        <p class="text-xs text-slate-400 mt-0.5">Paste a public TikTok link to preview, save HD MP4, or grab audio.</p>
-      </div>
+    <h1 class="sweep-title">Regent_clean</h1>
+    <p class="subtitle">
+      Clean media extraction and audio conversion workspace built for fast mobile and desktop workflows.
+    </p>
 
-      <form id="clean-form" class="space-y-3" novalidate>
-        <div class="relative flex items-center">
-          <input
-            type="url"
-            id="tiktok-url"
-            required
-            placeholder="https://www.tiktok.com/@user/video/..."
-            class="w-full bg-slate-950/90 border border-slate-800 focus:border-rose-500 rounded-2xl pl-3.5 pr-20 py-3 font-mono text-xs text-white placeholder-slate-500 focus:outline-none transition"
-          />
-          <button
-            type="button"
-            id="paste-btn"
-            class="absolute right-2 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition cursor-pointer">
-            <span id="paste-label">Paste</span>
-          </button>
-        </div>
-
-        <button
-          type="submit"
-          id="submit-btn"
-          class="w-full bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 active:scale-[0.99] transition py-3 rounded-2xl font-display font-semibold text-sm text-white shadow-lg shadow-rose-600/25 flex items-center justify-center gap-2.5 cursor-pointer">
-          <span id="submit-btn-text">Get Clean Video</span>
-        </button>
-      </form>
-
-      <!-- Orbital Loading Animation While Link Resolves -->
-      <div id="loading-skeleton" class="is-hidden pt-3 border-t border-slate-800/90">
-        <div class="rounded-2xl bg-slate-950/90 border border-rose-500/30 p-4 flex items-center gap-4">
-          <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
-            <div class="link-orbit-outer"></div>
-            <div class="link-orbit-inner"></div>
-          </div>
-          <div class="min-w-0 flex-1">
-            <p class="text-xs font-display font-semibold text-white">Orbital Link Scan Active...</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Fetching watermark-free video &amp; audio...</p>
-          </div>
-        </div>
-      </div>
-
-      <div id="status-msg" class="is-hidden text-xs text-amber-200 bg-amber-500/10 border border-amber-500/25 rounded-2xl p-3">
-        <span id="status-text"></span>
-      </div>
-
-      <div id="result-box" class="is-hidden pt-4 border-t border-slate-800/90 space-y-3.5">
-        <div class="flex items-center gap-3">
-          <img
-            id="author-avatar"
-            src=""
-            alt=""
-            class="w-10 h-10 rounded-full object-cover border border-slate-700 bg-slate-800 shrink-0"
-          />
-          <div class="min-w-0 flex-1">
-            <p id="author-label" class="font-semibold text-sm text-white truncate"></p>
-            <p id="title-label" class="text-xs text-slate-400 line-clamp-2"></p>
-          </div>
-        </div>
-
-        <div class="rounded-2xl overflow-hidden bg-black border border-slate-800">
-          <video id="video-preview" controls playsinline class="w-full max-h-80 object-contain"></video>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2 text-center bg-slate-950/75 rounded-2xl py-2.5 px-2 border border-slate-800/80 font-mono">
-          <div>
-            <p class="text-[10px] uppercase tracking-wider text-slate-500 font-sans">Views</p>
-            <p id="stat-plays" class="text-xs font-semibold text-slate-200 mt-0.5">—</p>
-          </div>
-          <div>
-            <p class="text-[10px] uppercase tracking-wider text-slate-500 font-sans">Likes</p>
-            <p id="stat-likes" class="text-xs font-semibold text-slate-200 mt-0.5">—</p>
-          </div>
-          <div>
-            <p class="text-[10px] uppercase tracking-wider text-slate-500 font-sans">Shares</p>
-            <p id="stat-shares" class="text-xs font-semibold text-slate-200 mt-0.5">—</p>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <button
-            type="button"
-            id="direct-dl-btn"
-            class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] transition py-3 rounded-2xl font-display text-xs font-semibold text-white shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 cursor-pointer">
-            <span id="dl-btn-text">Download HD MP4</span>
-          </button>
-
-          <div class="grid grid-cols-2 gap-2">
-            <a
-              id="audio-link"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-medium text-slate-200 flex items-center justify-center gap-1.5 transition">
-              Audio
-            </a>
-            <a
-              id="cover-link"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-medium text-slate-200 flex items-center justify-center gap-1.5 transition">
-              Cover
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Recent History -->
-      <div id="history-card" class="is-hidden pt-4 border-t border-slate-800/80">
-        <div class="flex items-center justify-between mb-2.5">
-          <span class="text-xs font-display font-semibold text-slate-300">Recent</span>
-          <button
-            type="button"
-            id="clear-history-btn"
-            class="text-[11px] text-slate-400 hover:text-rose-400 transition cursor-pointer">
-            Clear
-          </button>
-        </div>
-        <div id="history-list" class="space-y-2"></div>
-      </div>
-    </section>
-
-    <!-- VIEW 2: Video to Audio Page (Upload Video) -->
-    <section id="panel-audio" class="is-hidden glass-panel rounded-3xl p-5 space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-indigo-300">Audio Studio</span>
-          <h2 class="font-display text-lg font-bold tracking-tight text-white mt-0.5">Upload Video</h2>
-        </div>
-        <button
-          type="button"
-          id="back-to-clean-btn"
-          class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-medium text-slate-200 transition cursor-pointer">
-          ← Clean Video
-        </button>
-      </div>
-
-      <p class="text-xs text-slate-400">
-        Upload a video from your device to extract and download its audio track.
+    <section class="card">
+      <h2>Launch Extractor Workspace</h2>
+      <p>
+        Open the dedicated extractor page to load a video URL or local media file, inspect status, and extract audio tracks.
       </p>
-
-      <label
-        for="video-file-input"
-        class="block border-2 border-dashed border-slate-700 hover:border-indigo-400 rounded-2xl p-5 text-center cursor-pointer bg-slate-950/70 transition">
-        <p id="file-chosen-name" class="text-sm font-display font-semibold text-white">Upload Video</p>
-        <p class="text-[11px] text-slate-400 mt-1">Tap to select an MP4, MOV, or WebM video</p>
-        <input id="video-file-input" type="file" accept="video/*" class="hidden" />
-      </label>
-
-      <!-- Live Equalizer Loader While Extracting Audio -->
-      <div id="audio-loader" class="is-hidden rounded-2xl bg-slate-950/90 border border-indigo-400/35 p-3.5 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="flex items-end gap-1 h-5">
-            <span class="rc-eq-bar bg-indigo-400"></span>
-            <span class="rc-eq-bar bg-rose-400"></span>
-            <span class="rc-eq-bar bg-emerald-400"></span>
-            <span class="rc-eq-bar bg-indigo-300"></span>
-            <span class="rc-eq-bar bg-rose-300"></span>
-          </div>
-          <span class="text-xs font-display font-semibold text-indigo-200">Extracting clean audio...</span>
-        </div>
-        <span class="text-[10px] font-mono text-emerald-300">ACTIVE</span>
-      </div>
-
-      <div class="flex gap-2">
-        <button
-          type="button"
-          id="convert-audio-btn"
-          disabled
-          class="flex-1 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-45 disabled:cursor-not-allowed active:scale-[0.99] transition py-3 rounded-2xl font-display font-semibold text-sm text-white shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2.5 cursor-pointer">
-          <span id="convert-btn-text">Upload &amp; Convert to Audio</span>
-        </button>
-
-        <button
-          type="button"
-          id="stop-extract-btn"
-          class="is-hidden px-4 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 font-display font-semibold text-xs text-white transition cursor-pointer">
-          Stop &amp; Save
-        </button>
-      </div>
-
-      <div id="audio-status" class="is-hidden text-xs text-amber-200 bg-amber-500/10 border border-amber-500/25 rounded-2xl p-3"></div>
-
-      <div id="audio-result" class="is-hidden pt-3 border-t border-slate-800/90 space-y-3">
-        <audio id="extracted-audio-player" controls class="w-full"></audio>
-        <a
-          id="extracted-audio-download"
-          download="regentclean-audio.webm"
-          class="w-full bg-emerald-600 hover:bg-emerald-500 transition py-2.5 px-4 rounded-2xl font-display text-xs font-semibold text-white flex items-center justify-center gap-2">
-          Download Audio File
-        </a>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/extractor.html">Open Extractor</a>
+        <a class="btn btn-secondary" href="#repo-files">View Repo Structure</a>
       </div>
     </section>
-  </main>
 
-  <!-- Footer -->
-  <footer class="w-full max-w-md text-center space-y-1 pt-2">
-    <p class="font-display text-xs font-semibold tracking-wide text-slate-200">
-      Brought to u by <span class="text-rose-400">REGENT_TECH</span>
-    </p>
-    <p class="text-[11px] text-slate-500">
-      Only download or convert public content you own or have permission to use.
-    </p>
+    <section class="card" id="repo-files">
+      <h2>Repository Files Connected</h2>
+      <ul class="file-list">
+        <li><code>index.html</code> — Main entry landing page and navigation hub.</li>
+        <li><code>extractor.html</code> — Media extraction and audio conversion interface.</li>
+        <li><code>manifest.json</code> — App metadata for installable PWA behavior.</li>
+        <li><code>service-worker.js</code> — Asset caching and offline fallback handler.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    Powered by <strong>REGENT_TECH</strong>
   </footer>
 
   <script>
-    const tabTiktok = document.getElementById('tab-tiktok');
-    const tabAudio = document.getElementById('tab-audio');
-    const panelTiktok = document.getElementById('panel-tiktok');
-    const panelAudio = document.getElementById('panel-audio');
-    const backToCleanBtn = document.getElementById('back-to-clean-btn');
-
-    function setElementVisible(el, visible) {
-      if (!el) return;
-      if (visible) {
-        el.classList.remove('is-hidden');
-      } else {
-        el.classList.add('is-hidden');
-      }
-    }
-
-    function switchMode(mode) {
-      const isAudio = mode === 'audio';
-      setElementVisible(panelAudio, isAudio);
-      setElementVisible(panelTiktok, !isAudio);
-
-      if (isAudio) {
-        tabAudio.className = 'py-2.5 px-3 rounded-xl text-xs font-display font-semibold flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-md shadow-indigo-600/25 transition cursor-pointer';
-        tabTiktok.className = 'py-2.5 px-3 rounded-xl text-xs font-display font-semibold flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800/60 transition cursor-pointer';
-      } else {
-        tabTiktok.className = 'py-2.5 px-3 rounded-xl text-xs font-display font-semibold flex items-center justify-center gap-1.5 bg-rose-600 text-white shadow-md shadow-rose-600/25 transition cursor-pointer';
-        tabAudio.className = 'py-2.5 px-3 rounded-xl text-xs font-display font-semibold flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800/60 transition cursor-pointer';
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    tabTiktok.addEventListener('click', () => switchMode('tiktok'));
-    tabAudio.addEventListener('click', () => switchMode('audio'));
-    backToCleanBtn.addEventListener('click', () => switchMode('tiktok'));
-
-    const form = document.getElementById('clean-form');
-    const urlInput = document.getElementById('tiktok-url');
-    const submitBtn = document.getElementById('submit-btn');
-    const loadingSkeleton = document.getElementById('loading-skeleton');
-    const statusMsg = document.getElementById('status-msg');
-    const statusText = document.getElementById('status-text');
-    const resultBox = document.getElementById('result-box');
-    const pasteBtn = document.getElementById('paste-btn');
-    const pasteLabel = document.getElementById('paste-label');
-    const directDlBtn = document.getElementById('direct-dl-btn');
-    const clearHistoryBtn = document.getElementById('clear-history-btn');
-
-    let currentVideoUrl = '';
-    let currentFilename = 'regentclean.mp4';
-
-    function setSubmitLoading(isLoading) {
-      submitBtn.disabled = isLoading;
-      if (isLoading) {
-        submitBtn.innerHTML = '<span>Resolving Link...</span>';
-        setElementVisible(loadingSkeleton, true);
-      } else {
-        submitBtn.innerHTML = '<span id="submit-btn-text">Get Clean Video</span>';
-        setElementVisible(loadingSkeleton, false);
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, (ch) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[ch]));
-    }
-
-    function showStatus(message) {
-      statusText.textContent = message;
-      setElementVisible(statusMsg, true);
-    }
-
-    function hideStatus() {
-      setElementVisible(statusMsg, false);
-      statusText.textContent = '';
-    }
-
-    function formatCount(num) {
-      if (typeof num !== 'number' || Number.isNaN(num)) return '—';
-      if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
-      if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
-      return String(num);
-    }
-
-    urlInput.addEventListener('input', () => {
-      hideStatus();
-      pasteLabel.textContent = urlInput.value.trim() ? 'Clear' : 'Paste';
-    });
-
-    async function handlePasteOrClear() {
-      if (urlInput.value.trim()) {
-        urlInput.value = '';
-        pasteLabel.textContent = 'Paste';
-        hideStatus();
-        urlInput.focus();
-        return;
-      }
-
-      try {
-        if (navigator.clipboard && navigator.clipboard.readText) {
-          const text = await navigator.clipboard.readText();
-          if (text) {
-            urlInput.value = text.trim();
-            pasteLabel.textContent = 'Clear';
-            hideStatus();
-            return;
-          }
-        }
-        showStatus('Tap inside the box and paste your link from your keyboard.');
-      } catch (err) {
-        showStatus('Tap inside the box and paste your link from your keyboard.');
-      }
-    }
-
-    pasteBtn.addEventListener('click', handlePasteOrClear);
-
-    function saveToHistory(item) {
-      try {
-        let history = JSON.parse(localStorage.getItem('rc_history') || '[]');
-        history = history.filter((h) => h.url !== item.url);
-        history.unshift(item);
-        history = history.slice(0, 5);
-        localStorage.setItem('rc_history', JSON.stringify(history));
-        renderHistory();
-      } catch (e) {}
-    }
-
-    function clearHistory() {
-      try {
-        localStorage.removeItem('rc_history');
-      } catch (e) {}
-      renderHistory();
-    }
-
-    clearHistoryBtn.addEventListener('click', clearHistory);
-
-    function renderHistory() {
-      let history = [];
-      try {
-        history = JSON.parse(localStorage.getItem('rc_history') || '[]');
-      } catch (e) {}
-
-      const card = document.getElementById('history-card');
-      const list = document.getElementById('history-list');
-
-      if (!history.length) {
-        setElementVisible(card, false);
-        list.innerHTML = '';
-        return;
-      }
-
-      setElementVisible(card, true);
-      list.innerHTML = history.map((h) => `
-        <button
-          type="button"
-          data-history-url="${encodeURIComponent(h.url)}"
-          class="history-item w-full text-left px-3 py-2.5 rounded-2xl bg-slate-950/75 hover:bg-slate-800/80 border border-slate-800/80 flex items-center justify-between gap-2 transition cursor-pointer">
-          <div class="min-w-0">
-            <p class="text-xs font-medium text-slate-200 truncate">${escapeHtml(h.author)}</p>
-            <p class="text-[11px] text-slate-400 truncate">${escapeHtml(h.title)}</p>
-          </div>
-          <span class="text-[11px] font-mono text-rose-400 shrink-0 font-medium">Open</span>
-        </button>
-      `).join('');
-
-      list.querySelectorAll('.history-item').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const decoded = decodeURIComponent(btn.getAttribute('data-history-url') || '');
-          if (!decoded) return;
-          urlInput.value = decoded;
-          pasteLabel.textContent = 'Clear';
-          form.dispatchEvent(new Event('submit', { cancelable: true }));
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js").catch((err) => {
+          console.error("Service worker registration failed:", err);
         });
       });
     }
-
-    async function downloadDirectVideo() {
-      if (!currentVideoUrl) return;
-      directDlBtn.disabled = true;
-      directDlBtn.innerHTML = '<span>Preparing download...</span>';
-
-      try {
-        const res = await fetch(currentVideoUrl);
-        if (!res.ok) throw new Error('Fetch failed');
-        const blob = await res.blob();
-        const blobUrl = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = blobUrl;
-        a.download = currentFilename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
-        directDlBtn.innerHTML = '<span>Saved!</span>';
-      } catch (err) {
-        window.open(currentVideoUrl, '_blank', 'noopener,noreferrer');
-        directDlBtn.innerHTML = '<span>Opened in Tab</span>';
-      } finally {
-        setTimeout(() => {
-          directDlBtn.innerHTML = '<span id="dl-btn-text">Download HD MP4</span>';
-          directDlBtn.disabled = false;
-        }, 1800);
-      }
-    }
-
-    directDlBtn.addEventListener('click', downloadDirectVideo);
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const url = urlInput.value.trim();
-
-      if (!url || !url.includes('tiktok.com')) {
-        showStatus('Please enter a valid public TikTok URL.');
-        return;
-      }
-
-      hideStatus();
-      setElementVisible(resultBox, false);
-      setSubmitLoading(true);
-
-      try {
-        const apiUrl = `https://www.tikwm.com/api/?url=${encodeURIComponent(url)}&hd=1`;
-        const res = await fetch(apiUrl);
-        if (!res.ok) {
-          showStatus('Lookup service returned an error. Try again in a moment.');
-          return;
-        }
-        const json = await res.json();
-
-        if (!json || json.code !== 0 || !json.data) {
-          showStatus(json?.msg || 'Could not fetch video. Make sure the post is public.');
-          return;
-        }
-
-        const data = json.data;
-        currentVideoUrl = data.hdplay || data.play;
-
-        if (!currentVideoUrl) {
-          showStatus('No watermark-free video stream found for this link.');
-          return;
-        }
-
-        const username = data.author?.unique_id ? `@${data.author.unique_id}` : 'Creator';
-        const title = data.title || 'TikTok Video';
-        currentFilename = `${(data.author?.unique_id || 'regentclean')}-${data.id || Date.now()}.mp4`;
-
-        document.getElementById('author-avatar').src = data.author?.avatar || data.cover || '';
-        document.getElementById('author-label').textContent = username;
-        document.getElementById('title-label').textContent = title;
-
-        document.getElementById('stat-plays').textContent = formatCount(data.play_count);
-        document.getElementById('stat-likes').textContent = formatCount(data.digg_count);
-        document.getElementById('stat-shares').textContent = formatCount(data.share_count);
-
-        const videoEl = document.getElementById('video-preview');
-        videoEl.src = currentVideoUrl;
-        videoEl.poster = data.cover || '';
-        videoEl.onerror = () => {
-          showStatus('Preview stream blocked by browser/network; tap Download HD MP4 to open or save directly.');
-        };
-
-        const audioLink = document.getElementById('audio-link');
-        if (data.music) {
-          audioLink.href = data.music;
-          setElementVisible(audioLink, true);
-        } else {
-          setElementVisible(audioLink, false);
-        }
-
-        const coverLink = document.getElementById('cover-link');
-        if (data.cover) {
-          coverLink.href = data.cover;
-          setElementVisible(coverLink, true);
-        } else {
-          setElementVisible(coverLink, false);
-        }
-
-        saveToHistory({ url, author: username, title });
-        setElementVisible(resultBox, true);
-      } catch (err) {
-        showStatus('Network error while fetching video details. Please try again.');
-      } finally {
-        setSubmitLoading(false);
-      }
-    });
-
-    const fileInput = document.getElementById('video-file-input');
-    const fileNameLabel = document.getElementById('file-chosen-name');
-    const convertBtn = document.getElementById('convert-audio-btn');
-    const stopExtractBtn = document.getElementById('stop-extract-btn');
-    const audioLoader = document.getElementById('audio-loader');
-    const audioStatus = document.getElementById('audio-status');
-    const audioResult = document.getElementById('audio-result');
-    const extractedPlayer = document.getElementById('extracted-audio-player');
-    const extractedDownload = document.getElementById('extracted-audio-download');
-
-    let selectedVideoFile = null;
-    let activeRecorder = null;
-    let activeTempVideo = null;
-
-    fileInput.addEventListener('change', () => {
-      const file = fileInput.files && fileInput.files[0];
-      setElementVisible(audioStatus, false);
-      setElementVisible(audioResult, false);
-
-      if (!file) {
-        selectedVideoFile = null;
-        fileNameLabel.textContent = 'Upload Video';
-        convertBtn.disabled = true;
-        return;
-      }
-
-      selectedVideoFile = file;
-      fileNameLabel.textContent = file.name;
-      convertBtn.disabled = false;
-    });
-
-    function stopExtractionEarly() {
-      if (activeTempVideo) {
-        activeTempVideo.pause();
-      }
-      if (activeRecorder && activeRecorder.state !== 'inactive') {
-        activeRecorder.stop();
-      }
-    }
-
-    stopExtractBtn.addEventListener('click', stopExtractionEarly);
-
-    async function extractAudioFromVideo() {
-      if (!selectedVideoFile) return;
-
-      if (typeof MediaRecorder === 'undefined') {
-        audioStatus.textContent = 'Audio recording is not supported on this mobile browser.';
-        setElementVisible(audioStatus, true);
-        return;
-      }
-
-      convertBtn.disabled = true;
-      convertBtn.innerHTML = '<span>Extracting...</span>';
-      setElementVisible(audioLoader, true);
-      setElementVisible(stopExtractBtn, true);
-      setElementVisible(audioStatus, false);
-      setElementVisible(audioResult, false);
-
-      const tempVideo = document.createElement('video');
-      activeTempVideo = tempVideo;
-      tempVideo.src = URL.createObjectURL(selectedVideoFile);
-      tempVideo.muted = false;
-      tempVideo.playsInline = true;
-
-      try {
-        await new Promise((resolve, reject) => {
-          tempVideo.onloadedmetadata = resolve;
-          tempVideo.onerror = () => reject(new Error('Could not load video file'));
-        });
-
-        const stream = tempVideo.captureStream ? tempVideo.captureStream() : tempVideo.mozCaptureStream();
-        const audioTracks = stream ? stream.getAudioTracks() : [];
-
-        if (!audioTracks || audioTracks.length === 0) {
-          throw new Error('No audio track detected in this video.');
-        }
-
-        const audioStream = new MediaStream(audioTracks);
-        const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
-          ? 'audio/webm;codecs=opus'
-          : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
-
-        const recorder = mimeType
-          ? new MediaRecorder(audioStream, { mimeType })
-          : new MediaRecorder(audioStream);
-        activeRecorder = recorder;
-
-        const chunks = [];
-        recorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) chunks.push(e.data);
-        };
-
-        const stopped = new Promise((resolve) => {
-          recorder.onstop = resolve;
-        });
-
-        recorder.start();
-        await tempVideo.play();
-
-        tempVideo.onended = () => {
-          if (recorder.state !== 'inactive') recorder.stop();
-        };
-
-        await stopped;
-
-        const blob = new Blob(chunks, { type: mimeType || 'audio/webm' });
-        const audioUrl = URL.createObjectURL(blob);
-        const baseName = selectedVideoFile.name.replace(/\.[^/.]+$/, '') || 'regentclean-audio';
-
-        extractedPlayer.src = audioUrl;
-        extractedDownload.href = audioUrl;
-        extractedDownload.download = `${baseName}.webm`;
-        setElementVisible(audioResult, true);
-      } catch (err) {
-        audioStatus.textContent = err.message || 'Unable to extract audio from this video.';
-        setElementVisible(audioStatus, true);
-      } finally {
-        URL.revokeObjectURL(tempVideo.src);
-        activeRecorder = null;
-        activeTempVideo = null;
-        setElementVisible(audioLoader, false);
-        setElementVisible(stopExtractBtn, false);
-        convertBtn.disabled = false;
-        convertBtn.innerHTML = '<span id="convert-btn-text">Upload &amp; Convert to Audio</span>';
-      }
-    }
-
-    convertBtn.addEventListener('click', extractAudioFromVideo);
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
-      });
-    }
-
-    renderHistory();
   </script>
 </body>
 </html>
